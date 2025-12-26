@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Feed{% endblock %}
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="m-0">Feed</h3>
+  </div>
+
+  <div id="post-list"
+       hx-get="{% url 'feed:index' %}"
+       hx-trigger="load"
+       hx-swap="innerHTML">
+    {% include "feed/partials/post_list.html" %}
+  </div>
+{% endblock %}

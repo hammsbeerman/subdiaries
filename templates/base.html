@@ -1,0 +1,19 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Subdiaries v2{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <link href="{% static 'css/nocturne.css' %}" rel="stylesheet">
+</head>
+<body>
+  {% include "partials/navbar.html" %}
+  <main class="container py-4">
+    {% include "partials/flash_messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

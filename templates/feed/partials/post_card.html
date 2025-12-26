@@ -1,0 +1,15 @@
+<div class="card bg-dark text-light border-secondary">
+  <div class="card-body">
+    <div class="d-flex justify-content-between">
+      <div>
+        <div class="fw-semibold">{{ post.author.username }}</div>
+        <div class="small text-secondary">
+          {{ post.get_audience_display }} • {{ post.get_status_display }}
+        </div>
+      </div>
+      <a class="btn btn-sm btn-outline-light" href="{% url 'feed:post_detail' post.id %}">Open</a>
+    </div>
+    {% if post.title %}<h5 class="mt-2">{{ post.title }}</h5>{% endif %}
+    {% if post.body %}<div class="mt-2">{{ post.body|linebreaksbr }}</div>{% endif %}
+  </div>
+</div>

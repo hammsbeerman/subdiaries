@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Post{% endblock %}
+{% block content %}
+  <a class="btn btn-sm btn-outline-light mb-3" href="{% url 'feed:index' %}">← Back</a>
+  <div class="card bg-dark text-light border-secondary">
+    <div class="card-body">
+      <div class="small text-secondary mb-2">
+        {{ post.author.username }} • {{ post.get_audience_display }} • {{ post.get_status_display }}
+      </div>
+      {% if post.title %}<h4>{{ post.title }}</h4>{% endif %}
+      <div>{{ post.body|linebreaksbr }}</div>
+    </div>
+  </div>
+{% endblock %}

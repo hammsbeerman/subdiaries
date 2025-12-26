@@ -1,0 +1,9 @@
+{% if posts %}
+  <div class="vstack gap-2">
+    {% for post in posts %}
+      {% include "feed/partials/post_card.html" with post=post %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="text-muted">No posts yet.</div>
+{% endif %}
